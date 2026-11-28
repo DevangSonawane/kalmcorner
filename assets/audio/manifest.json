@@ -222,5 +222,54 @@
     "file": "music/calm.flac",
     "loop": true,
     "seconds": 168.0
+  },
+  {
+    "id": "slice_0",
+    "kind": "sfx",
+    "file": "sfx/slice_0.wav",
+    "loop": false,
+    "seconds": 0.32
+  },
+  {
+    "id": "slice_1",
+    "kind": "sfx",
+    "file": "sfx/slice_1.wav",
+    "loop": false,
+    "seconds": 0.32
+  },
+  {
+    "id": "slice_2",
+    "kind": "sfx",
+    "file": "sfx/slice_2.wav",
+    "loop": false,
+    "seconds": 0.32
+  },
+  {
+    "id": "slice_combo",
+    "kind": "sfx",
+    "file": "sfx/slice_combo.wav",
+    "loop": false,
+    "seconds": 2.4
+  },
+  {
+    "id": "bomb_blast",
+    "kind": "sfx",
+    "file": "sfx/bomb_blast.wav",
+    "loop": false,
+    "seconds": 2.8
+  },
+  {
+    "id": "fruit_drop",
+    "kind": "sfx",
+    "file": "sfx/fruit_drop.wav",
+    "loop": false,
+    "seconds": 0.35
+  },
+  {
+    "id": "throw_whoosh",
+    "kind": "sfx",
+    "file": "sfx/throw_whoosh.wav",
+    "loop": false,
+    "seconds": 0.45
   }
 ]

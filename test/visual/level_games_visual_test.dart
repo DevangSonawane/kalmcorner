@@ -14,6 +14,8 @@ import 'package:calmcorner/features/levels/level_game.dart';
 import 'package:calmcorner/features/games/still_waters/module.dart';
 import 'package:calmcorner/features/games/garden_streams/module.dart';
 import 'package:calmcorner/features/games/clear_window/module.dart';
+import 'package:calmcorner/features/games/paper_boats/module.dart';
+import 'package:calmcorner/features/games/orchard_slice/module.dart';
 
 import '_capture.dart';
 
@@ -28,7 +30,9 @@ void main() {
     LevelGames.register(StillWatersModule());
     LevelGames.register(GardenStreamsModule());
     LevelGames.register(ClearWindowModule());
-  LevelGames.register(ClearWindowModule());
+    LevelGames.register(PaperBoatsModule());
+    LevelGames.register(OrchardSliceModule());
+    LevelGames.register(ClearWindowModule());
     tester.view.physicalSize = const Size(400 * 2, 820 * 2);
     tester.view.devicePixelRatio = 2;
     await tester.pumpWidget(

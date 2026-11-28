@@ -14,6 +14,8 @@ import 'package:calmcorner/features/levels/level_game.dart';
 import 'package:calmcorner/features/games/still_waters/module.dart';
 import 'package:calmcorner/features/games/garden_streams/module.dart';
 import 'package:calmcorner/features/games/clear_window/module.dart';
+import 'package:calmcorner/features/games/paper_boats/module.dart';
+import 'package:calmcorner/features/games/orchard_slice/module.dart';
 
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -22,6 +24,8 @@ Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   LevelGames.register(StillWatersModule());
   LevelGames.register(GardenStreamsModule());
   LevelGames.register(ClearWindowModule());
+  LevelGames.register(PaperBoatsModule());
+  LevelGames.register(OrchardSliceModule());
   tester.view.physicalSize = const Size(400 * 3, 820 * 3);
   tester.view.devicePixelRatio = 3;
   await tester.pumpWidget(
@@ -103,6 +107,62 @@ void main() {
     expect(find.textContaining('stones flowing'), findsOneWidget);
     await tester.tapAt(const Offset(200, 400));
     await tester.pump(const Duration(milliseconds: 400));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Paper Boats level opens and Hint sails the boat out', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'onboarding.done': true});
+    await passSplash(tester);
+    await tester.scrollUntilVisible(find.text('Paper Boats'), 200);
+    await tester.ensureVisible(find.text('Paper Boats'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Paper Boats'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PLAY LEVEL 1'), findsOneWidget);
+    await tester.tap(find.text('PLAY LEVEL 1'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Drag a log along its length.'), findsOneWidget);
+    // A drag on empty water does nothing.
+    await tester.dragFrom(const Offset(30, 300), const Offset(60, 0));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Drag a log along its length.'), findsOneWidget);
+    // Level 1 needs one slide, so the hint finishes it.
+    await tester.tap(find.text('Hint'));
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('fewest possible'), findsOneWidget);
+  });
+
+  testWidgets('Orchard Slice: dropping fruit fails, Try again restarts', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'onboarding.done': true});
+    await passSplash(tester);
+    await tester.scrollUntilVisible(find.text('Orchard Slice'), 200);
+    await tester.ensureVisible(find.text('Orchard Slice'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Orchard Slice'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PLAY LEVEL 1'), findsOneWidget);
+    await tester.tap(find.text('PLAY LEVEL 1'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.text('SLICE 10 FRUITS'), findsOneWidget);
+    expect(find.text('0 / 10 fruits'), findsOneWidget);
+    // Do nothing: three fruits fall and the level is lost.
+    for (var i = 0; i < 60 * 20 && find.text('TRY AGAIN').evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.text('Out of lives'), findsOneWidget);
+    await tester.tap(find.text('TRY AGAIN'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('TRY AGAIN'), findsNothing);
+    expect(find.text('0 / 10 fruits'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

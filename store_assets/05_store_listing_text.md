@@ -10,11 +10,11 @@ Copy and paste into Play Console and App Store Connect. Character limits are in 
 Kalm Corner: Relaxing Games
 
 **Short description** [80]
-Cozy, calm puzzle games. Pour colours, guide streams, wipe windows. No timers.
+Cozy puzzles and juicy fruit slicing. Pour colours, sail boats, slice fruit.
 
 **Full description** [4000]
 
-Kalm Corner is a cozy little corner for when you need to slow down. Three gentle puzzle games, soft sounds and a moonlit sky. No timers, no pressure, just you and a quiet evening.
+Kalm Corner is a cozy little corner for when you need to slow down. Four gentle puzzle games, one juicy fruit-slicing game, soft sounds and a moonlit sky. The puzzles have no timers and no pressure, just you and a quiet evening.
 
 🫗 STILL WATERS
 Pour soft colours from glass to glass until every one is calm and whole. A soothing colour-sort puzzle with undo, hints and an extra tube when you need one.
@@ -22,12 +22,19 @@ Pour soft colours from glass to glass until every one is calm and whole. A sooth
 🌸 GARDEN STREAMS
 Turn the stepping stones so the spring can reach every flower. A relaxing flow puzzle that grows from a tiny garden to a sprawling moonlit pond.
 
+⛵ PAPER BOATS
+Slide the floating logs aside so a little paper boat can drift out of the pond. A calm sliding-block puzzle with undo and hints, from a tiny rain puddle to the moonlit harbour.
+
+🍉 ORCHARD SLICE
+Swipe to slice watermelons, oranges, pineapples and more as they fly across the table. Chain combos for bonus points, but don't drop the fruit and never slice a bomb! 60 levels that start easy and get properly tricky.
+
 🪟 CLEAR WINDOW
 Wipe away fog, rain, frost and mud with your finger and watch the view come back: lighthouses, hills, quiet streets and sleepy skies.
 
 WHY YOU'LL LOVE IT
-• 156 handcrafted levels across cozy chapters
-• No timers, no fail states. Play at your own pace
+• 276 handcrafted levels across cozy chapters
+• Calm puzzles with no timers or fail states. Play at your own pace
+• Orchard Slice for when you want a bit of action
 • Gentle music and soft, satisfying sound effects
 • Light haptics that feel just right (or turn them off)
 • Day, Evening and Night colour themes
@@ -51,7 +58,7 @@ Kalm Corner: Relaxing Games
 Cozy puzzles to unwind
 
 **Promotional text** [170]
-Three gentle games, 156 calm levels and not a single timer. Pour colours, guide garden streams and wipe misty windows at your own pace.
+Five games, 276 levels. Pour colours, guide streams, sail paper boats, wipe misty windows and slice juicy fruit.
 
 **Description** [4000]
 (Use the same text as the Google Play full description above.)
@@ -69,3 +76,11 @@ calm,relax,cozy,puzzle,color sort,water sort,pipe,zen,stress relief,anxiety,slee
 **Support URL / Marketing URL:** _add your site_
 **Privacy policy URL:** host `docs/PRIVACY_POLICY.md` (see `docs/RELEASE.md` step 5) and paste the link
 **Data safety / App Privacy:** No data collected (current build has ads, analytics and purchases switched off)
+
+---
+
+## Release notes: 1.1.0 (paste into "What's new" on both stores) [500]
+New game: Paper Boats! Slide the floating logs aside and help a little paper boat drift out of the pond. 60 calm levels in five chapters, from a rain puddle to the moonlit harbour, with undo and hints as always.
+
+## Release notes: 1.2.0 (paste into "What's new" on both stores) [500]
+New game: Orchard Slice! Swipe to slice juicy watermelons, oranges, pineapples and more. Chain combos for bonus points, keep the fruit off the floor and never slice a bomb. 60 levels that start easy and get properly tricky.

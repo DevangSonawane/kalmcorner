@@ -269,6 +269,56 @@ def sfx_wind_chime_2(): return _chime(2)
 def sfx_wind_chime_3(): return _chime(3)
 
 
+# ---------------------------------------------------- Orchard Slice sounds ---
+def _slice(seed, f0):
+    r = np.random.default_rng(seed)
+    n = int(0.32 * SR); t = np.arange(n) / SR
+    swish = bp(r.standard_normal(n), 2200, 9000) * np.exp(-((t - 0.04) / 0.035) ** 2)
+    m = int(0.22 * SR); tm = np.arange(m) / SR
+    squish = lp(r.standard_normal(m), 1400) * expdecay(tm, 0.06, 0.003)
+    thunk = glide(f0, f0 * 0.55, 0.22, 0.05)
+    y = swish * 0.8
+    mix_at(y, squish * 0.9 + thunk[:m] * 0.6, int(0.035 * SR))
+    for k in range(5):                                   # little juicy drips
+        d = glide(r.uniform(900, 1800), r.uniform(400, 700), 0.05, 0.015) * 0.18
+        mix_at(y, d, int(r.uniform(0.07, 0.24) * SR))
+    return y
+
+
+def sfx_slice_0(): return _slice(31, 240)
+def sfx_slice_1(): return _slice(32, 200)
+def sfx_slice_2(): return _slice(33, 280)
+
+
+def sfx_slice_combo():
+    y = np.zeros(int(1.2 * SR))
+    for i, f in enumerate([659.25, 783.99, 987.77, 1318.5]):
+        mix_at(y, bell(f, 0.9, 0.35) * 0.6, int(i * 0.055 * SR))
+    return reverb(y, 1.2, 0.2)
+
+
+def sfx_bomb_blast():
+    n = int(1.4 * SR); t = np.arange(n) / SR
+    body = lp(pink(n), 900, 2) * expdecay(t, 0.35, 0.002)
+    crack = hp(white(n), 1500) * expdecay(t, 0.05, 0.001) * 0.5
+    sub = glide(90, 38, 1.0, 0.4)
+    y = body + crack
+    y[:len(sub)] += sub * 0.9
+    return reverb(y, 1.4, 0.2, 3000)
+
+
+def sfx_fruit_drop():
+    return glide(330, 150, 0.35, 0.12) * 0.8 + np.concatenate([lp(white(int(0.05 * SR)), 600) * 0.3, np.zeros(int(0.30 * SR))])[:int(0.35 * SR)]
+
+
+def sfx_throw_whoosh():
+    n = int(0.45 * SR); t = np.arange(n) / SR
+    env = np.sin(np.pi * np.clip(t / 0.45, 0, 1)) ** 2
+    sweep = np.linspace(500, 1800, n)
+    y = bp(pink(n), 400, 2600) * env
+    return y * (0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(sweep) / SR * 0.01))
+
+
 SFX = {  # id: (function, loop?, peak dBFS)
     "ui_tap": (sfx_ui_tap, False, -16), "ui_back": (sfx_ui_back, False, -17),
     "ui_toggle_on": (sfx_ui_on, False, -17), "ui_toggle_off": (sfx_ui_off, False, -17),
@@ -286,6 +336,9 @@ SFX = {  # id: (function, loop?, peak dBFS)
     "sprinkle_loop": (sfx_sprinkle_loop, True, -10), "rain_loop": (sfx_rain_loop, True, -12),
     "wind_chime_0": (sfx_wind_chime_0, False, -14), "wind_chime_1": (sfx_wind_chime_1, False, -14),
     "wind_chime_2": (sfx_wind_chime_2, False, -14), "wind_chime_3": (sfx_wind_chime_3, False, -14),
+    "slice_0": (sfx_slice_0, False, -5), "slice_1": (sfx_slice_1, False, -5), "slice_2": (sfx_slice_2, False, -5),
+    "slice_combo": (sfx_slice_combo, False, -7), "bomb_blast": (sfx_bomb_blast, False, -3),
+    "fruit_drop": (sfx_fruit_drop, False, -8), "throw_whoosh": (sfx_throw_whoosh, False, -16),
 }
 
 
