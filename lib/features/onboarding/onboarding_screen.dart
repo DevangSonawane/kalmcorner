@@ -208,6 +208,8 @@ class _WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final games = LevelGames.all;
+    // Fan the cards closer together when there are more of them.
+    final spread = games.length <= 3 ? 100.0 : 250.0 / games.length;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
@@ -231,7 +233,7 @@ class _WelcomePage extends StatelessWidget {
                     ])
                       Transform.translate(
                         offset: Offset(
-                          (i - (games.length - 1) / 2) * 100,
+                          (i - (games.length - 1) / 2) * spread,
                           math.sin(t + i * 1.4) * 6 +
                               (i == games.length ~/ 2 ? -16 : 10),
                         ),
