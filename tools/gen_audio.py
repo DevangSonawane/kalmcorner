@@ -364,6 +364,51 @@ def sfx_constellation():
     return reverb(y + pad, 2.4, 0.4, 5000)
 
 
+# ---------------------------------------------------- Pottery Wheel sounds ---
+def sfx_wheel_loop():
+    r = np.random.default_rng(61)
+    dur = 4.0; n = int(dur * SR); t = np.arange(n) / SR
+    hum = np.sin(2 * np.pi * 55 * t) * 0.35 + np.sin(2 * np.pi * 110 * t) * 0.12
+    hum *= 0.85 + 0.15 * np.sin(2 * np.pi * 1.7 * t)          # a slow, even turn
+    rumble = lp(r.standard_normal(n), 300) * 0.5
+    return loopify(hum + rumble, 0.5)
+
+
+def sfx_clay_loop():
+    r = np.random.default_rng(62)
+    dur = 3.0; n = int(dur * SR); t = np.arange(n) / SR
+    wet = bp(r.standard_normal(n), 250, 1800)
+    wet *= 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 1.7 * t))   # rubs once per turn
+    for _ in range(18):                                        # little squelches
+        m = int(0.06 * SR); tm = np.arange(m) / SR
+        sq = lp(r.standard_normal(m), 900) * expdecay(tm, 0.02, 0.004) * 0.8
+        mix_at(wet, sq, int(r.uniform(0, n - m)))
+    return loopify(wet, 0.4)
+
+
+def sfx_glaze_dip():
+    r = np.random.default_rng(63)
+    y = glide(320, 760, 0.35, 0.08) * 0.6
+    m = int(0.35 * SR); tm = np.arange(m) / SR
+    y = y[:m] + lp(r.standard_normal(m), 1400) * expdecay(tm, 0.05, 0.01) * 0.4
+    return reverb(y, 0.8, 0.2, 4000)
+
+
+def sfx_kiln_fire():
+    r = np.random.default_rng(64)
+    n = int(2.8 * SR); t = np.arange(n) / SR
+    env = np.clip(t / 0.6, 0, 1) * np.exp(-np.clip(t - 1.4, 0, None) / 0.5)
+    roar = lp(r.standard_normal(n), 700, 2) * env
+    crackle = np.zeros(n)
+    for _ in range(40):
+        m = int(0.01 * SR)
+        mix_at(crackle, hp(r.standard_normal(m), 2500) * r.uniform(0.1, 0.4), int(r.uniform(0.2, 2.2) * SR))
+    chime = np.zeros(n)
+    for i, f in enumerate([523.25, 659.25, 783.99]):
+        mix_at(chime, bell(f, 1.2, 0.5) * 0.35, int((1.9 + i * 0.12) * SR))
+    return reverb(roar + crackle * env + chime, 1.4, 0.25, 4000)
+
+
 SFX = {  # id: (function, loop?, peak dBFS)
     "ui_tap": (sfx_ui_tap, False, -16), "ui_back": (sfx_ui_back, False, -17),
     "ui_toggle_on": (sfx_ui_on, False, -17), "ui_toggle_off": (sfx_ui_off, False, -17),
@@ -388,6 +433,8 @@ SFX = {  # id: (function, loop?, peak dBFS)
     "star_0": (sfx_star_0, False, -9), "star_1": (sfx_star_1, False, -9), "star_2": (sfx_star_2, False, -9),
     "star_3": (sfx_star_3, False, -9), "star_4": (sfx_star_4, False, -9),
     "constellation": (sfx_constellation, False, -7),
+    "wheel_loop": (sfx_wheel_loop, True, -16), "clay_loop": (sfx_clay_loop, True, -10),
+    "glaze_dip": (sfx_glaze_dip, False, -9), "kiln_fire": (sfx_kiln_fire, False, -6),
 }
 
 

@@ -112,3 +112,21 @@ See `docs/GAMES_PLAN.md` for the two-game direction (2026-11-05).
 - Tests: `test/lantern_sky/engine_test.dart` (physics, flicks, wind, a bot that solves all 60 levels on a
   phone and a sample on a tablet), flow test (Home -> level 1 -> constellation), `test/visual/lantern_sky_visual_test.dart`.
 
+## Added (2026-12-07): Pottery Wheel (1.4.0)
+
+- Seventh game on Home, id `pottery_wheel` (`lib/features/games/pottery_wheel/`). Clay spins on a wheel;
+  drag a side in or out to shape that height, drag the rim to change the height. The amount of clay stays
+  the same, so squeezing makes the pot taller and widening makes it shorter. A dashed outline shows the
+  target and a match bar shows how close you are; past the white line, Glaze it -> pick 1 of 4 glazes ->
+  Fire in kiln. No fail state, shaping is never cut short.
+- 60 levels in five chapters (Terracotta, Stoneware, Porcelain, Red Earth, Night Clay), built from the level
+  number in `levels.dart`: four pot families per chapter with small jitter, all scaled to the clay volume.
+  The pass mark rises from 78% to 86%.
+- Engine (`engine.dart`): 64-slice profile, gap-based finger movement (a still finger changes nothing),
+  local smoothing and volume keeping only while the clay moves. Match = outline overlap (IoU).
+- Everything drawn in code (`painter.dart`): studio wall and shelf, metal wheel head, clay lit like a
+  turning cylinder with throwing rings and spin streaks, glazes with bands from chapter 2, kiln glow.
+- New SFX from `tools/gen_audio.py`: wheel_loop (ambience), clay_loop (follows effort), glaze_dip, kiln_fire.
+- Tests: `test/pottery_wheel/engine_test.dart` (volume, limits, squeeze/widen, rim, a bot that passes all
+  60 levels on a phone and a sample on a tablet), flow test (Home -> level 1 -> shape -> glaze -> fire),
+  `test/visual/pottery_wheel_visual_test.dart`.

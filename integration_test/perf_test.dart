@@ -27,6 +27,7 @@ import 'package:calmcorner/features/games/clear_window/module.dart';
 import 'package:calmcorner/features/games/paper_boats/module.dart';
 import 'package:calmcorner/features/games/orchard_slice/module.dart';
 import 'package:calmcorner/features/games/lantern_sky/module.dart';
+import 'package:calmcorner/features/games/pottery_wheel/module.dart';
 import 'package:calmcorner/features/games/garden_streams/module.dart';
 import 'package:calmcorner/features/games/still_waters/module.dart';
 import 'package:calmcorner/features/levels/level_game.dart';
@@ -63,6 +64,7 @@ void main() {
     LevelGames.register(PaperBoatsModule());
     LevelGames.register(OrchardSliceModule());
     LevelGames.register(LanternSkyModule());
+    LevelGames.register(PotteryWheelModule());
     Future<void> boot() async {
       await audio.init();
       await haptics.init();

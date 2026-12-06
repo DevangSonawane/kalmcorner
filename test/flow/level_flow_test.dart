@@ -17,7 +17,9 @@ import 'package:calmcorner/features/games/clear_window/module.dart';
 import 'package:calmcorner/features/games/paper_boats/module.dart';
 import 'package:calmcorner/features/games/orchard_slice/module.dart';
 import 'package:calmcorner/features/games/lantern_sky/module.dart';
+import 'package:calmcorner/features/games/pottery_wheel/module.dart';
 import 'package:calmcorner/features/games/lantern_sky/game.dart';
+import 'package:calmcorner/features/games/pottery_wheel/game.dart';
 
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -29,6 +31,7 @@ Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   LevelGames.register(PaperBoatsModule());
   LevelGames.register(OrchardSliceModule());
   LevelGames.register(LanternSkyModule());
+  LevelGames.register(PotteryWheelModule());
   tester.view.physicalSize = const Size(400 * 3, 820 * 3);
   tester.view.devicePixelRatio = 3;
   await tester.pumpWidget(
@@ -206,6 +209,66 @@ void main() {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(find.textContaining('You drew'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Pottery Wheel: shape, glaze and fire level 1', (tester) async {
+    await pumpApp(tester, {'onboarding.done': true});
+    await passSplash(tester);
+    await tester.scrollUntilVisible(find.text('Pottery Wheel'), 200);
+    await tester.ensureVisible(find.text('Pottery Wheel'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Pottery Wheel'));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.tap(find.text('PLAY LEVEL 1'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('Drag the sides of the clay'), findsOneWidget);
+    expect(find.text('GLAZE IT'), findsNothing);
+
+    final state = tester.state(find.byType(PotteryWheelLevel)) as dynamic;
+    final e = state.debugEngine;
+    final t = e.level.target;
+    Future<void> pull(double u, double radius, int side) async {
+      final double y = u * e.height;
+      final Offset from = e.toPx(side * (e.radiusAt(y) as double), y);
+      final Offset to = e.toPx(side * radius, y);
+      final g = await tester.startGesture(from);
+      for (var s = 1; s <= 6; s++) {
+        await g.moveTo(Offset.lerp(from, to, s / 6)!);
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      for (var s = 0; s < 14; s++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g.up();
+    }
+
+    for (var pass = 0; pass < 4 && !e.passing; pass++) {
+      final g = await tester.startGesture(e.toPx(0.0, e.height));
+      await g.moveTo(e.toPx(0.0, t.height));
+      for (var s = 0; s < 40; s++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g.up();
+      for (var k = 0; k <= 10; k++) {
+        final u = k / 10;
+        await pull(u, t.radii[(u * (t.radii.length - 1)).round()], k.isEven ? 1 : -1);
+      }
+    }
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(e.passing, isTrue);
+    expect(find.textContaining('Drag the sides of the clay'), findsNothing);
+
+    await tester.tap(find.text('GLAZE IT'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.bySemanticsLabel('Glaze').first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('FIRE IN KILN'));
+    for (var i = 0; i < 60 * 8 && find.textContaining('You made').evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.textContaining('You made'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -327,5 +327,33 @@
     "file": "sfx/star_4.wav",
     "loop": false,
     "seconds": 4.2
+  },
+  {
+    "id": "wheel_loop",
+    "kind": "sfx",
+    "file": "sfx/wheel_loop.wav",
+    "loop": true,
+    "seconds": 3.5
+  },
+  {
+    "id": "clay_loop",
+    "kind": "sfx",
+    "file": "sfx/clay_loop.wav",
+    "loop": true,
+    "seconds": 2.6
+  },
+  {
+    "id": "glaze_dip",
+    "kind": "sfx",
+    "file": "sfx/glaze_dip.wav",
+    "loop": false,
+    "seconds": 1.15
+  },
+  {
+    "id": "kiln_fire",
+    "kind": "sfx",
+    "file": "sfx/kiln_fire.wav",
+    "loop": false,
+    "seconds": 4.2
   }
 ]

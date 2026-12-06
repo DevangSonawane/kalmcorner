@@ -14,7 +14,7 @@ Cozy puzzles and juicy fruit slicing. Pour colours, sail boats, slice fruit.
 
 **Full description** [4000]
 
-Kalm Corner is a cozy little corner for when you need to slow down. Five gentle games, one juicy fruit-slicing game, soft sounds and a moonlit sky. The puzzles have no timers and no pressure, just you and a quiet evening.
+Kalm Corner is a cozy little corner for when you need to slow down. Six gentle games, one juicy fruit-slicing game, soft sounds and a moonlit sky. The puzzles have no timers and no pressure, just you and a quiet evening.
 
 🫗 STILL WATERS
 Pour soft colours from glass to glass until every one is calm and whole. A soothing colour-sort puzzle with undo, hints and an extra tube when you need one.
@@ -28,6 +28,9 @@ Slide the floating logs aside so a little paper boat can drift out of the pond. 
 🏮 LANTERN SKY
 Touch the lake to light a paper lantern and let it float up into the night. Ride the wind to light every faint star until they join into a constellation. No rush, and there are always more lanterns.
 
+🏺 POTTERY WHEEL
+Shape spinning clay into cups, vases and jars with your fingertips. Squeeze to raise it tall, ease it out to make it round, then pick a glaze and fire your pot in the kiln. Keep shaping as long as you like.
+
 🍉 ORCHARD SLICE
 Swipe to slice watermelons, oranges, pineapples and more as they fly across the table. Chain combos for bonus points, but don't drop the fruit and never slice a bomb! 60 levels that start easy and get properly tricky.
 
@@ -35,7 +38,7 @@ Swipe to slice watermelons, oranges, pineapples and more as they fly across the 
 Wipe away fog, rain, frost and mud with your finger and watch the view come back: lighthouses, hills, quiet streets and sleepy skies.
 
 WHY YOU'LL LOVE IT
-• 336 handcrafted levels across cozy chapters
+• 396 handcrafted levels across cozy chapters
 • Calm puzzles with no timers or fail states. Play at your own pace
 • Orchard Slice for when you want a bit of action
 • Gentle music and soft, satisfying sound effects
@@ -61,7 +64,7 @@ Kalm Corner: Relaxing Games
 Cozy puzzles to unwind
 
 **Promotional text** [170]
-Six games, 336 levels. Pour colours, guide streams, sail paper boats, float lanterns to the stars, wipe misty windows and slice fruit.
+Seven games, 396 levels. Pour colours, guide streams, sail boats, float lanterns, throw clay pots, wipe misty windows and slice fruit.
 
 **Description** [4000]
 (Use the same text as the Google Play full description above.)
@@ -90,3 +93,6 @@ New game: Orchard Slice! Swipe to slice juicy watermelons, oranges, pineapples a
 
 ## Release notes: 1.3.0 (paste into "What's new" on both stores) [500]
 New game: Lantern Sky! Touch the lake to light a paper lantern and let it float up into the night. Ride the wind to light every star and watch them join into a constellation. 60 peaceful levels in five chapters, from the first light of dusk to a sky full of falling stars. No timers, no fails, and there are always more lanterns.
+
+## Release notes: 1.4.0 (paste into "What's new" on both stores) [500]
+New game: Pottery Wheel! Shape spinning clay into cups, vases and jars with your fingertips. Squeeze the clay to raise it tall, ease it out to make it round, then pick a glaze and fire your pot in the kiln. 60 relaxing levels in five chapters, from terracotta to night clay. No timers, no fails, take as long as you like.
