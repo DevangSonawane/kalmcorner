@@ -21,6 +21,7 @@ import 'features/games/garden_streams/module.dart';
 import 'features/games/clear_window/module.dart';
 import 'features/games/paper_boats/module.dart';
 import 'features/games/orchard_slice/module.dart';
+import 'features/games/lantern_sky/module.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +56,7 @@ void main() async {
   LevelGames.register(ClearWindowModule());
   LevelGames.register(PaperBoatsModule());
   LevelGames.register(OrchardSliceModule());
+  LevelGames.register(LanternSkyModule());
 
   // Older prototypes (not shown on Home).
   GameRegistry.instance.register(WindowWipeModule());

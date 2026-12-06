@@ -319,6 +319,51 @@ def sfx_throw_whoosh():
     return y * (0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(sweep) / SR * 0.01))
 
 
+# ------------------------------------------------------ Lantern Sky sounds ---
+def sfx_lantern_light():
+    r = np.random.default_rng(51)
+    n = int(0.7 * SR); t = np.arange(n) / SR
+    strike = bp(r.standard_normal(n), 1800, 6000) * expdecay(t, 0.03, 0.002) * 0.5
+    env = np.clip(t / 0.12, 0, 1) * np.exp(-np.clip(t - 0.12, 0, None) / 0.22)
+    fwoom = lp(r.standard_normal(n), 700) * env * 1.4
+    warm = glide(180, 240, 0.7, 0.25) * 0.25
+    return reverb(strike + fwoom + warm[:n], 0.9, 0.15, 3500)
+
+
+def sfx_lantern_rise():
+    r = np.random.default_rng(52)
+    n = int(1.1 * SR); t = np.arange(n) / SR
+    env = np.sin(np.pi * np.clip(t / 1.1, 0, 1)) ** 2
+    y = bp(r.standard_normal(n), 300, 1600) * env
+    return reverb(y * (0.7 + 0.3 * np.sin(2 * np.pi * 3 * t)), 1.2, 0.2, 3000)
+
+
+_STAR = [1046.50, 1174.66, 1318.51, 1567.98, 1760.0]
+
+
+def _star(i):
+    y = bell(_STAR[i], 2.4, 1.1) * 0.8
+    mix_at(y, bell(_STAR[i] * 2, 1.2, 0.4) * 0.15, 0)
+    return reverb(y, 1.8, 0.35, 6000)
+
+
+def sfx_star_0(): return _star(0)
+def sfx_star_1(): return _star(1)
+def sfx_star_2(): return _star(2)
+def sfx_star_3(): return _star(3)
+def sfx_star_4(): return _star(4)
+
+
+def sfx_constellation():
+    y = np.zeros(int(3.6 * SR))
+    for i, f in enumerate([523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98]):
+        mix_at(y, bell(f, 2.6, 1.2) * 0.5, int(i * 0.16 * SR))
+    t = np.arange(len(y)) / SR
+    pad = sum(np.sin(2 * np.pi * f * t) for f in (261.63, 392.0, 523.25)) * 0.05
+    pad *= np.clip(t / 0.6, 0, 1) * np.exp(-np.clip(t - 1.0, 0, None) / 1.0)
+    return reverb(y + pad, 2.4, 0.4, 5000)
+
+
 SFX = {  # id: (function, loop?, peak dBFS)
     "ui_tap": (sfx_ui_tap, False, -16), "ui_back": (sfx_ui_back, False, -17),
     "ui_toggle_on": (sfx_ui_on, False, -17), "ui_toggle_off": (sfx_ui_off, False, -17),
@@ -339,6 +384,10 @@ SFX = {  # id: (function, loop?, peak dBFS)
     "slice_0": (sfx_slice_0, False, -5), "slice_1": (sfx_slice_1, False, -5), "slice_2": (sfx_slice_2, False, -5),
     "slice_combo": (sfx_slice_combo, False, -7), "bomb_blast": (sfx_bomb_blast, False, -3),
     "fruit_drop": (sfx_fruit_drop, False, -8), "throw_whoosh": (sfx_throw_whoosh, False, -16),
+    "lantern_light": (sfx_lantern_light, False, -12), "lantern_rise": (sfx_lantern_rise, False, -18),
+    "star_0": (sfx_star_0, False, -9), "star_1": (sfx_star_1, False, -9), "star_2": (sfx_star_2, False, -9),
+    "star_3": (sfx_star_3, False, -9), "star_4": (sfx_star_4, False, -9),
+    "constellation": (sfx_constellation, False, -7),
 }
 
 

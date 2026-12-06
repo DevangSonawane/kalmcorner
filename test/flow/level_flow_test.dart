@@ -16,6 +16,8 @@ import 'package:calmcorner/features/games/garden_streams/module.dart';
 import 'package:calmcorner/features/games/clear_window/module.dart';
 import 'package:calmcorner/features/games/paper_boats/module.dart';
 import 'package:calmcorner/features/games/orchard_slice/module.dart';
+import 'package:calmcorner/features/games/lantern_sky/module.dart';
+import 'package:calmcorner/features/games/lantern_sky/game.dart';
 
 Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -26,6 +28,7 @@ Future<void> pumpApp(WidgetTester tester, Map<String, Object> prefs) async {
   LevelGames.register(ClearWindowModule());
   LevelGames.register(PaperBoatsModule());
   LevelGames.register(OrchardSliceModule());
+  LevelGames.register(LanternSkyModule());
   tester.view.physicalSize = const Size(400 * 3, 820 * 3);
   tester.view.devicePixelRatio = 3;
   await tester.pumpWidget(
@@ -163,6 +166,46 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('TRY AGAIN'), findsNothing);
     expect(find.text('0 / 10 fruits'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+
+  testWidgets('Lantern Sky: lanterns light the stars and finish level 1', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'onboarding.done': true});
+    await passSplash(tester);
+    await tester.scrollUntilVisible(find.text('Lantern Sky'), 200);
+    await tester.ensureVisible(find.text('Lantern Sky'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Lantern Sky'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('PLAY LEVEL 1'), findsOneWidget);
+    await tester.tap(find.text('PLAY LEVEL 1'));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.text('0 / 2'), findsOneWidget);
+    expect(
+      find.text('Touch the lake to light a lantern, then let go'),
+      findsOneWidget,
+    );
+    final state = tester.state(find.byType(LanternSkyLevel)) as dynamic;
+    final engine = state.debugEngine;
+    for (final star in engine.stars) {
+      final Offset at = engine.aimFor(star)!;
+      final g = await tester.startGesture(at);
+      await tester.pump(const Duration(milliseconds: 200));
+      await g.up();
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      find.text('Touch the lake to light a lantern, then let go'),
+      findsNothing,
+    );
+    for (var i = 0; i < 60 * 12 && find.textContaining('You drew').evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(find.textContaining('You drew'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

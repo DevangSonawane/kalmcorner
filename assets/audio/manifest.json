@@ -271,5 +271,61 @@
     "file": "sfx/throw_whoosh.wav",
     "loop": false,
     "seconds": 0.45
+  },
+  {
+    "id": "lantern_light",
+    "kind": "sfx",
+    "file": "sfx/lantern_light.wav",
+    "loop": false,
+    "seconds": 1.6
+  },
+  {
+    "id": "lantern_rise",
+    "kind": "sfx",
+    "file": "sfx/lantern_rise.wav",
+    "loop": false,
+    "seconds": 2.3
+  },
+  {
+    "id": "constellation",
+    "kind": "sfx",
+    "file": "sfx/constellation.wav",
+    "loop": false,
+    "seconds": 6.0
+  },
+  {
+    "id": "star_0",
+    "kind": "sfx",
+    "file": "sfx/star_0.wav",
+    "loop": false,
+    "seconds": 4.2
+  },
+  {
+    "id": "star_1",
+    "kind": "sfx",
+    "file": "sfx/star_1.wav",
+    "loop": false,
+    "seconds": 4.2
+  },
+  {
+    "id": "star_2",
+    "kind": "sfx",
+    "file": "sfx/star_2.wav",
+    "loop": false,
+    "seconds": 4.2
+  },
+  {
+    "id": "star_3",
+    "kind": "sfx",
+    "file": "sfx/star_3.wav",
+    "loop": false,
+    "seconds": 4.2
+  },
+  {
+    "id": "star_4",
+    "kind": "sfx",
+    "file": "sfx/star_4.wav",
+    "loop": false,
+    "seconds": 4.2
   }
 ]

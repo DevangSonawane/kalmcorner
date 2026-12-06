@@ -39,6 +39,14 @@ enum SoundId {
   bombBlast,
   fruitDrop,
   throwWhoosh,
+  lanternLight,
+  lanternRise,
+  star0,
+  star1,
+  star2,
+  star3,
+  star4,
+  constellation,
 }
 
 /// One soft track plays across the whole app (see tools/gen_music.py).
@@ -164,6 +172,14 @@ const Map<SoundId, String> soundIdManifestNames = {
   SoundId.bombBlast: 'bomb_blast',
   SoundId.fruitDrop: 'fruit_drop',
   SoundId.throwWhoosh: 'throw_whoosh',
+  SoundId.lanternLight: 'lantern_light',
+  SoundId.lanternRise: 'lantern_rise',
+  SoundId.star0: 'star_0',
+  SoundId.star1: 'star_1',
+  SoundId.star2: 'star_2',
+  SoundId.star3: 'star_3',
+  SoundId.star4: 'star_4',
+  SoundId.constellation: 'constellation',
 };
 
 String soundIdToManifestId(SoundId id) => soundIdManifestNames[id]!;

@@ -8,7 +8,7 @@ The app has no account registration or login, so there is no account deletion fl
 
 2. PURPOSE AND TARGET AUDIENCE
 Kalm Corner is a set of small, relaxing touch games for teens and adults (13+) who want a short, low-pressure break to unwind. The puzzle games have no timers and no failing. One arcade game, Orchard Slice, has a score, three hearts and cartoon bombs: you slice flying fruit with a swipe, and the level restarts if you drop too many fruits or touch a bomb. There is no blood, gore or realistic weapons. The value it offers is a quiet, offline space with gentle visuals, soft sounds and haptics to help people relax for a few minutes.
-Included activities: wiping a foggy window, popping bubbles, raking a sand garden and placing stones, sorting colors into tubes, growing and watering a plant, guiding garden streams / still-waters puzzles, sliding logs so a paper boat can float free (Paper Boats), and slicing flying fruit (Orchard Slice).
+Included activities: wiping a foggy window, popping bubbles, raking a sand garden and placing stones, sorting colors into tubes, growing and watering a plant, guiding garden streams / still-waters puzzles, sliding logs so a paper boat can float free (Paper Boats), floating paper lanterns on the wind to light stars (Lantern Sky), and slicing flying fruit (Orchard Slice).
 
 3. HOW TO ACCESS THE MAIN FEATURES
 No login, demo account or sample files are needed.

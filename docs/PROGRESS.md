@@ -96,3 +96,19 @@ See `docs/GAMES_PLAN.md` for the two-game direction (2026-11-05).
   every level in 10-240 s of game time), flow test (drop fruit -> Out of lives -> TRY AGAIN),
   `test/visual/orchard_slice_visual_test.dart` (fruit gallery, thumbnail, gameplay frames).
 - Store text and App Review notes updated: the "no fail states" line now applies to the puzzles only.
+
+## Added (2026-12-07): Lantern Sky (1.3.0)
+
+- Sixth game on Home, id `lantern_sky` (`lib/features/games/lantern_sky/`). Touch the lake to light a paper
+  lantern, let go (or flick) and it rises; wind carries it sideways. Float lanterns through every faint star;
+  when all are lit the stars join into a named constellation. No fail state, lanterns never run out.
+- 60 levels in five chapters (First Light, River Breeze, Festival Night, Mountain Air, Starfall), built from
+  the level number in `levels.dart`: 2 to 9 stars, still air -> one wind -> wind that changes with height ->
+  gusts and drifting stars. The builder simulates plain releases (`SkyTuning`, shared with the game) and only
+  keeps stars a lantern can reach.
+- Everything drawn in code (`painter.dart`): dusk-to-night skies, moon, hills or snowy peaks, lake with
+  lantern reflections, wind streaks, constellation lines. Reduce motion turns off twinkle, sway and streaks.
+- New SFX from `tools/gen_audio.py`: lantern_light, lantern_rise, star_0..4 (pentatonic), constellation.
+- Tests: `test/lantern_sky/engine_test.dart` (physics, flicks, wind, a bot that solves all 60 levels on a
+  phone and a sample on a tablet), flow test (Home -> level 1 -> constellation), `test/visual/lantern_sky_visual_test.dart`.
+
